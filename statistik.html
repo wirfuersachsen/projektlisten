@@ -563,10 +563,8 @@
       document.body.classList.add('report-active');
       renderNavList();
 
-      // Beim allerersten Öffnen automatisch das Start-Overlay zeigen
-      if (!localStorage.getItem('wfs_seen_start_overlay')) {
-        showOverlay('start-overlay');
-        localStorage.setItem('wfs_seen_start_overlay', 'true');
+      /// Bei jedem Öffnen das Start-Overlay zeigen
+      showOverlay('start-overlay');
       }
     }
 
