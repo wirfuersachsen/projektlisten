@@ -30,7 +30,7 @@
       font-display: swap;
       src: url('https://projekte.wfs-regionalbeirat.de/assets/fonts/work-sans-700.woff2') format('woff2');
     }
-
+ 
     :root {
       --petrol: #1B6E8C;
       --petrol-dark: #145670;
@@ -43,9 +43,9 @@
       --surface: #ffffff;
       --bg: #f0f4f7;
     }
-
+ 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
     body {
       font-family: 'Work Sans', system-ui, sans-serif;
       background: var(--bg);
@@ -54,12 +54,12 @@
       align-items: center;
       justify-content: center;
     }
-
+ 
     body.report-active {
       display: block;
       background: #fff;
     }
-
+ 
     /* Report view (iframe) */
     #report-view {
       display: none;
@@ -67,19 +67,19 @@
       height: 100vh;
       position: relative;
     }
-
+ 
     #report-view iframe {
       width: 100%;
       height: 100%;
       border: none;
       display: block;
     }
-
+ 
     #report-view:fullscreen {
       width: 100vw;
       height: 100vh;
     }
-
+ 
     /* Help button */
     .help-btn {
       position: fixed;
@@ -102,12 +102,12 @@
       justify-content: center;
       transition: box-shadow 0.2s, background 0.2s;
     }
-
+ 
     .help-btn:hover {
       background: var(--orange-dark);
       box-shadow: 0 4px 14px rgba(0,0,0,0.22);
     }
-
+ 
     /* Navigation button */
     .nav-btn {
       position: fixed;
@@ -130,12 +130,12 @@
       justify-content: center;
       transition: box-shadow 0.2s, background 0.2s;
     }
-
+ 
     .nav-btn:hover {
       background: var(--petrol-dark);
       box-shadow: 0 4px 14px rgba(0,0,0,0.22);
     }
-
+ 
     /* Home button */
     .home-btn {
       position: fixed;
@@ -158,12 +158,12 @@
       justify-content: center;
       transition: box-shadow 0.2s, background 0.2s;
     }
-
+ 
     .home-btn:hover {
       background: var(--petrol-dark);
       box-shadow: 0 4px 14px rgba(0,0,0,0.22);
     }
-
+ 
     /* Ladeindikator beim Seitenwechsel im Bericht */
     .report-loading {
       display: none;
@@ -176,11 +176,11 @@
       flex-direction: column;
       gap: 16px;
     }
-
+ 
     .report-loading.active {
       display: flex;
     }
-
+ 
     .report-loading .spinner {
       width: 40px;
       height: 40px;
@@ -189,17 +189,17 @@
       border-radius: 50%;
       animation: report-spin 0.8s linear infinite;
     }
-
+ 
     .report-loading .spinner-text {
       font-size: 13px;
       font-weight: 400;
       color: var(--muted);
     }
-
+ 
     @keyframes report-spin {
       to { transform: rotate(360deg); }
     }
-
+ 
     /* Overlay */
     .overlay-backdrop {
       display: none;
@@ -211,11 +211,11 @@
       justify-content: center;
       padding: 24px;
     }
-
+ 
     .overlay-backdrop.active {
       display: flex;
     }
-
+ 
     .overlay-card {
       background: #ffffff;
       border-radius: 10px;
@@ -226,7 +226,7 @@
       text-align: left;
       position: relative;
     }
-
+ 
     .overlay-card h2 {
       font-size: 20px;
       font-weight: 700;
@@ -234,21 +234,21 @@
       margin-bottom: 18px;
       text-align: left;
     }
-
+ 
     .overlay-list {
       list-style: none;
       padding: 0;
       margin: 0 0 24px 0;
     }
-
+ 
     .overlay-list li {
       margin-bottom: 20px;
     }
-
+ 
     .overlay-list li:last-child {
       margin-bottom: 24px;
     }
-
+ 
     .overlay-list .item-head {
       display: flex;
       align-items: center;
@@ -258,14 +258,14 @@
       color: var(--petrol);
       margin-bottom: 6px;
     }
-
+ 
     .overlay-list .item-head svg {
       flex-shrink: 0;
       width: 19px;
       height: 19px;
       stroke: var(--petrol);
     }
-
+ 
     .overlay-list .item-body {
       font-size: 14px;
       font-weight: 400;
@@ -273,11 +273,11 @@
       line-height: 1.5;
       padding-left: 29px;
     }
-
+ 
     .overlay-list .item-body + .item-body {
       margin-top: 10px;
     }
-
+ 
     .overlay-list li.plain {
       display: flex;
       align-items: flex-start;
@@ -287,7 +287,7 @@
       color: var(--text);
       line-height: 1.5;
     }
-
+ 
     .overlay-list li.plain svg {
       flex-shrink: 0;
       width: 19px;
@@ -295,7 +295,7 @@
       stroke: var(--petrol);
       margin-top: 1px;
     }
-
+ 
     .overlay-close {
       width: 100%;
       padding: 11px;
@@ -309,9 +309,9 @@
       cursor: pointer;
       transition: background 0.2s;
     }
-
+ 
     .overlay-close:hover { background: var(--petrol-dark); }
-
+ 
     /* Navigations-Overlay */
     .nav-overlay-card {
       max-width: 380px;
@@ -319,7 +319,7 @@
       display: flex;
       flex-direction: column;
     }
-
+ 
     .nav-page-list {
       list-style: none;
       padding: 0;
@@ -327,11 +327,11 @@
       overflow-y: auto;
       max-height: calc(80vh - 130px);
     }
-
+ 
     .nav-page-list li {
       margin-bottom: 6px;
     }
-
+ 
     .nav-page-btn {
       width: 100%;
       text-align: left;
@@ -346,19 +346,19 @@
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
     }
-
+ 
     .nav-page-btn:hover {
       background: #eaf3f7;
       border-color: var(--petrol);
     }
-
+ 
     .nav-page-btn.active {
       background: var(--petrol);
       color: #fff;
       font-weight: 600;
     }
-
-
+ 
+ 
     button {
       width: 100%;
       padding: 13px;
@@ -372,9 +372,9 @@
       cursor: pointer;
       transition: background 0.2s;
     }
-
+ 
     button:hover { background: var(--petrol-dark); }
-
+ 
     .error {
       display: none;
       margin-top: 14px;
@@ -386,7 +386,7 @@
       border-radius: 5px;
       padding: 10px 14px;
     }
-
+ 
   </style>
 </head>
 <body>
@@ -413,8 +413,8 @@
         <button class="overlay-close" onclick="closeOverlay('nav-overlay')">Schließen</button>
       </div>
     </div>
-
-    <!-- Start-Overlay: kurze Einführung beim ersten Öffnen -->
+ 
+    <!-- Start-Overlay: kurze Einführung bei jedem Öffnen -->
     <div class="overlay-backdrop" id="start-overlay">
       <div class="overlay-card">
         <h2>Kurz erklärt</h2>
@@ -444,7 +444,7 @@
         <button class="overlay-close" onclick="closeOverlay('start-overlay')">Los geht's</button>
       </div>
     </div>
-
+ 
     <!-- Hilfe-Overlay: ausführlicher, jederzeit über ❓ erreichbar -->
     <div class="overlay-backdrop" id="help-overlay">
       <div class="overlay-card">
@@ -490,11 +490,11 @@
       </div>
     </div>
   </div>
-
+ 
   <script>
     // Fester Freigabe-Token aus dem öffentlichen Power BI Link (bleibt für alle Seiten gleich)
     const REPORT_TOKEN = 'eyJrIjoiYTMwZTQ1MDktMzlkZS00MDk0LWEyYjctNWExOTY5ZmEyNTAyIiwidCI6ImZkZTM3ODFjLTU5M2UtNDkxNi1iNzdiLTQ4NTBiNjg3ODk3NSJ9';
-
+ 
     // Alle Berichtsseiten in Reihenfolge (Titel + pageName-ID aus dem Power BI Service)
     const REPORT_PAGES = [
       { title: '01 Bewilligte Anträge und Fördersumme', id: '7ed413f69e480bd08305' },
@@ -514,13 +514,13 @@
       { title: '15 Antragseingang',                       id: '4245b686c1a905ebc474' },
       { title: '16 Download',                             id: 'be4b6018f799d37a47cf' }
     ];
-
+ 
     let currentPageId = REPORT_PAGES[0].id;
-
+ 
     function buildPageUrl(pageId) {
       return 'https://app.powerbi.com/view?r=' + REPORT_TOKEN + '&pageName=' + pageId;
     }
-
+ 
     function renderNavList() {
       const list = document.getElementById('nav-page-list');
       list.innerHTML = '';
@@ -536,7 +536,7 @@
         list.appendChild(li);
       });
     }
-
+ 
     function navigateToPage(pageId) {
       currentPageId = pageId;
       showSpinner();
@@ -544,15 +544,15 @@
       renderNavList();
       closeOverlay('nav-overlay');
     }
-
+ 
     function showSpinner() {
       document.getElementById('report-loading').classList.add('active');
     }
-
+ 
     function hideSpinner() {
       document.getElementById('report-loading').classList.remove('active');
     }
-
+ 
     function showReport() {
       showSpinner();
       document.getElementById('report-frame').src = buildPageUrl(currentPageId);
@@ -562,14 +562,13 @@
       document.getElementById('nav-btn').style.display = 'flex';
       document.body.classList.add('report-active');
       renderNavList();
-
-      /// Bei jedem Öffnen das Start-Overlay zeigen
+ 
+      // Bei jedem Öffnen das Start-Overlay zeigen
       showOverlay('start-overlay');
-      }
     }
-
+ 
     document.getElementById('report-frame').addEventListener('load', hideSpinner);
-
+ 
     // Wenn im eingebetteten Power-BI-Bericht der Vollbild-Button genutzt wird,
     // geht das <iframe>-Element selbst in Fullscreen. Dabei würden Buttons/Overlays
     // (jetzt Geschwister des iframes innerhalb von #report-view) automatisch mit
@@ -587,17 +586,18 @@
         });
       }
     });
-
+ 
     function showOverlay(id) {
       document.getElementById(id).classList.add('active');
     }
-
+ 
     function closeOverlay(id) {
       document.getElementById(id).classList.remove('active');
     }
-
+ 
     // Öffentliche Seite ohne Zugangsbeschränkung: Bericht sofort anzeigen
     showReport();
   </script>
 </body>
 </html>
+ 
