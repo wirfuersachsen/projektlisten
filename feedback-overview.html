@@ -31,8 +31,6 @@
   .feld { height: 40px; padding: 0 12px; border: 1.5px solid var(--rand); border-radius: 10px; background: #fff; }
   #suche { flex: 1 1 220px; min-width: 0; }
   #landkreis { flex: 0 1 250px; min-width: 0; }
-  .schalter { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 4px; white-space: nowrap; cursor: pointer; }
-  input[type=checkbox] { width: 17px; height: 17px; margin: 0; accent-color: var(--blau); cursor: pointer; }
   #anzahl { color: var(--leise); margin-left: auto; white-space: nowrap; }
  
   .region { margin-top: 28px; }
@@ -72,11 +70,6 @@
   .sammel .kopieren { background: var(--orange); border-color: var(--orange); }
   .zweit { flex: none; min-height: 34px; padding: 4px 12px; border: 1.5px solid var(--blau); border-radius: 9px; background: #fff; color: var(--blau); font-size: 13px; font-weight: 600; }
   .zweit:hover { background: var(--blau-hell); }
-  .haken { display: flex; align-items: center; gap: 8px; min-height: 28px; font-size: 13px; color: var(--leise); cursor: pointer; }
-  .erledigt .text, .erledigt .person { opacity: .72; }
-  .erledigt .haken { color: var(--gruen); font-weight: 600; }
-  .erledigt .kopieren { background: #fff; color: var(--blau); }
-  .sammel .erledigt .kopieren { color: var(--orange); }
   .meldung { padding: 28px 0; color: var(--leise); }
   .fehler { color: #B00020; }
  
@@ -96,14 +89,13 @@
   <div class="kopf">
     <div>
       <h1>Feedback-Übersicht</h1>
-      <p class="hinweis">WfS-Nummer anklicken, in der Mastertabelle suchen, Anmerkung kopieren und dort einfügen. Beim Kopieren wird „Übertragen“ angehakt. Die Häkchen gelten nur in diesem Browser.</p>
+      <p class="hinweis">WfS-Nummer anklicken, in der Mastertabelle suchen, Anmerkung kopieren und dort einfügen.</p>
     </div>
     <button type="button" class="zweit" id="neu-laden">Neu laden</button>
   </div>
   <div class="leiste">
     <input type="search" class="feld" id="suche" placeholder="ID, WfS-Nr., Projekt, Träger, Name, Text" aria-label="Rückmeldungen durchsuchen">
     <select class="feld" id="landkreis" aria-label="Landkreis"><option value="">Alle Landkreise</option></select>
-    <label class="schalter"><input type="checkbox" id="nur-offene"> Nur offene</label>
     <span id="anzahl" role="status"></span>
   </div>
   <main id="liste"><p class="meldung">Lädt...</p></main>
@@ -112,7 +104,6 @@
 (function () {
   const READ_FLOW_URL = "https://defaultfde3781c593e4916b77b4850b68789.75.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/15/workflows/2bbe02552a7f45ed94a0575290d49ab7/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=6NfVlbrTTlp73eaaWb1bKrFU-NsJOEH3wEwnL2Jjw6E";
   const SAMMEL_MARKER = "Sammelrückmeldung";
-  const SPEICHER = "wfs_feedback_uebertragen_2027";
  
   // ID -> WfS-Nummer aus den 13 Datenquellen, Stand 28.12.2026.
   // Position 1 = ID 0001, Position 2 = ID 0002 usw. Neue Projekte hinten anhängen.
@@ -135,7 +126,7 @@
  
   const $ = function (id) { return document.getElementById(id); };
   const liste = $("liste"), anzahl = $("anzahl"), suche = $("suche"),
-        auswahl = $("landkreis"), nurOffene = $("nur-offene"), neuLaden = $("neu-laden");
+        auswahl = $("landkreis"), neuLaden = $("neu-laden");
   let eintraege = [];
  
   // ---------- Hilfen ----------
@@ -172,17 +163,6 @@
     if (direkt) return "WfS." + direkt[1];
     const nr = /^\d{1,4}$/.test(text) && (WFS_NUMMERN[lk] || [])[Number(text) - 1];
     return nr ? "WfS." + nr : "";
-  }
- 
-  // ---------- Häkchen „Übertragen“ (nur in diesem Browser) ----------
-  let erledigt = new Set();
-  function ladeHaken() {
-    try { erledigt = new Set(JSON.parse(localStorage.getItem(SPEICHER) || "[]")); } catch (e) { /* ohne Speicher gelten sie bis zum Neuladen */ }
-  }
-  function setzeHaken(schluessel, an) {
-    ladeHaken(); // Stand aus anderen Tabs nicht überschreiben
-    if (an) erledigt.add(schluessel); else erledigt.delete(schluessel);
-    try { localStorage.setItem(SPEICHER, JSON.stringify(Array.from(erledigt))); } catch (e) { /* siehe oben */ }
   }
  
   // ---------- Daten ----------
@@ -233,8 +213,7 @@
  
   // ---------- Anzeige ----------
   function eintragHTML(e) {
-    const fertig = erledigt.has(e.schluessel);
-    return `<div class="eintrag${fertig ? " erledigt" : ""}" data-nr="${eintraege.indexOf(e)}">
+    return `<div class="eintrag" data-nr="${eintraege.indexOf(e)}">
       <div>
         <p class="person"><strong>${verbinde([e.name, e.org])}</strong>
           <span class="zeile2">${verbinde([datum(e.zeit), e.mail])}</span></p>
@@ -242,7 +221,6 @@
       </div>
       <div class="aktion">
         <button type="button" class="kopieren">Anmerkung kopieren</button>
-        <label class="haken"><input type="checkbox"${fertig ? " checked" : ""}> Übertragen</label>
       </div>
     </div>`;
   }
@@ -271,19 +249,13 @@
       ${gruppe.length > 1 ? `<button type="button" class="zweit alle">Alle ${gruppe.length} kopieren</button>` : ""}
       </div>${inhalt}</article>`;
   }
-  function zaehlen(sichtbar) {
-    const offen = sichtbar.filter(function (e) { return !erledigt.has(e.schluessel); }).length;
-    anzahl.textContent = zahl(sichtbar.length) + ", " + offen + " offen";
-  }
-  let sichtbar = [];
   function zeigen() {
     const worte = suche.value.toLowerCase().split(/\s+/).filter(Boolean);
-    sichtbar = eintraege.filter(function (e) {
+    const sichtbar = eintraege.filter(function (e) {
       return (!auswahl.value || e.lk === auswahl.value) &&
-        (!nurOffene.checked || !erledigt.has(e.schluessel)) &&
         worte.every(function (w) { return e.suchtext.includes(w); });
     });
-    zaehlen(sichtbar);
+    anzahl.textContent = zahl(sichtbar.length);
     if (!sichtbar.length) {
       liste.innerHTML = `<p class="meldung">${eintraege.length ? "Keine Rückmeldungen für diese Auswahl." : "Noch keine Rückmeldungen vorhanden."}</p>`;
       return;
@@ -314,12 +286,6 @@
     }
     await navigator.clipboard.writeText(text);
   }
-  function markiere(zeile, an) {
-    setzeHaken(eintraege[zeile.dataset.nr].schluessel, an);
-    zeile.classList.toggle("erledigt", an);
-    zeile.querySelector("input").checked = an;
-    zaehlen(sichtbar);
-  }
   liste.addEventListener("click", async function (ev) {
     const knopf = ev.target.closest("button");
     if (!knopf) return;
@@ -335,17 +301,12 @@
     const beschriftung = knopf.dataset.text || (knopf.dataset.text = knopf.textContent);
     try {
       await inZwischenablage(zeilen.map(function (z) { return eintraege[z.dataset.nr].text; }).join("\n\n---\n\n"));
-      zeilen.forEach(function (z) { markiere(z, true); });
       knopf.textContent = "Kopiert ✓";
     } catch (e) {
       knopf.textContent = "Nicht kopiert";
     }
     setTimeout(function () { knopf.textContent = beschriftung; }, 1800);
   });
-  liste.addEventListener("change", function (ev) {
-    if (ev.target.type === "checkbox") markiere(ev.target.closest(".eintrag"), ev.target.checked);
-  });
- 
   // ---------- Laden ----------
   async function laden() {
     neuLaden.disabled = true;
@@ -361,7 +322,6 @@
       const daten = await antwort.json();
       const items = Array.isArray(daten) ? daten : daten.value;
       if (!Array.isArray(items)) throw new Error("unerwartete Antwort");
-      ladeHaken();
       eintraege = aufbereiten(items);
       const vorher = auswahl.value;
       auswahl.length = 1;
@@ -378,7 +338,6 @@
   }
   suche.addEventListener("input", zeigen);
   auswahl.addEventListener("change", zeigen);
-  nurOffene.addEventListener("change", zeigen);
   neuLaden.addEventListener("click", laden);
   laden();
 })();
