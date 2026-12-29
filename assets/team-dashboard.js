@@ -24,8 +24,7 @@ const SECTIONS = [
     items: [
       { name: "Datenquellen (13 Regionen)", desc: "OneDrive-Ordner: Bewilligungen, Regulierungsgründe und Status hier eintragen", url: "https://buergerstiftungdresden.sharepoint.com/:f:/r/sites/WfS2023/Freigegebene%20Dokumente/Regionalbeirat,%20Landesbeirat/Regionalbeirat/2027/Datenquellen?d=w822d219048af4c1bbb46b9084059d9a7&csf=1&web=1&e=Cu2Zes" },
       { name: "Anleitung zur Datenpflege (PDF)", desc: "So werden die Datenquellen gepflegt, auf einer Seite", url: "https://buergerstiftungdresden.sharepoint.com/:b:/r/sites/WfS2023/Freigegebene%20Dokumente/Regionalbeirat,%20Landesbeirat/Regionalbeirat/2027/Anleitung_Datenquellen_pflegen.pdf?d=wa4d6430b0e284d8a93f242374eaadb3b&csf=1&web=1&e=u7W7Z2" },
-      { name: "Mastertabelle 2027", desc: "Interne Arbeitstabelle für die Rückmeldungen der Beiräte", url: "https://buergerstiftungdresden.sharepoint.com/:x:/r/sites/WfS2023/Freigegebene%20Dokumente/Regionalbeirat,%20Landesbeirat/Regionalbeirat/2027/Mastertabelle%202027%20-%20RB%20-%20Stand%2028.12.2026.xlsx?d=w7ffe12a1aacf490ab409fd9b51958d76&csf=1&web=1&e=HK9QLG" },
-      { name: "Förderportal", desc: "Anträge ansehen und bearbeiten", url: "https://www.wfs-foerderportal.de/" }
+      { name: "Mastertabelle 2027", desc: "Interne Arbeitstabelle für die Rückmeldungen der Beiräte", url: "https://buergerstiftungdresden.sharepoint.com/:x:/r/sites/WfS2023/Freigegebene%20Dokumente/Regionalbeirat,%20Landesbeirat/Regionalbeirat/2027/Mastertabelle%202027%20-%20RB%20-%20Stand%2028.12.2026.xlsx?d=w7ffe12a1aacf490ab409fd9b51958d76&csf=1&web=1&e=HK9QLG" }
     ]
   },
   {
