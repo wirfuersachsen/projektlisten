@@ -3,19 +3,31 @@
 // Design angeglichen an gate.js (Work Sans, Logo, Favicon,
 // Linien-Icons, Kartenstil, Fokus-Farbe Orange).
 // ============================================================
-
+ 
 const PAGE_TITLE = "Team-Übersicht";
-const PAGE_SUBTITLE = "Feedback, Anmeldungen und Sitzungen der Beiräte.";
+const PAGE_SUBTITLE = "Datenpflege, Feedback, Anmeldungen und Sitzungen der Beiräte.";
 const ASSET_BASE = "https://projekte.wfs-regionalbeirat.de/assets/";
-
+ 
 // Linien-Icons (gleicher Stil wie in gate.js: stroke 2, round)
 const ICONS = {
+  data: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+  platform: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
   feedback: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   registration: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>',
   video: '<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/>'
 };
-
+ 
 const SECTIONS = [
+  {
+    title: "Datenpflege",
+    icon: "data",
+    items: [
+      { name: "Datenquellen (13 Regionen)", desc: "OneDrive-Ordner: Bewilligungen, Regulierungsgründe und Status hier eintragen", url: "https://buergerstiftungdresden.sharepoint.com/:f:/r/sites/WfS2023/Freigegebene%20Dokumente/Regionalbeirat,%20Landesbeirat/Regionalbeirat/2027/Datenquellen?d=w822d219048af4c1bbb46b9084059d9a7&csf=1&web=1&e=Cu2Zes" },
+      { name: "Anleitung zur Datenpflege (PDF)", desc: "So werden die Datenquellen gepflegt, auf einer Seite", url: "https://buergerstiftungdresden.sharepoint.com/:b:/r/sites/WfS2023/Freigegebene%20Dokumente/Regionalbeirat,%20Landesbeirat/Regionalbeirat/2027/Anleitung_Datenquellen_pflegen.pdf?d=wa4d6430b0e284d8a93f242374eaadb3b&csf=1&web=1&e=u7W7Z2" },
+      { name: "Mastertabelle 2027", desc: "Interne Arbeitstabelle für die Rückmeldungen der Beiräte", url: "https://buergerstiftungdresden.sharepoint.com/:x:/r/sites/WfS2023/Freigegebene%20Dokumente/Regionalbeirat,%20Landesbeirat/Regionalbeirat/2027/Mastertabelle%202027%20-%20RB%20-%20Stand%2028.12.2026.xlsx?d=w7ffe12a1aacf490ab409fd9b51958d76&csf=1&web=1&e=HK9QLG" },
+      { name: "Förderportal", desc: "Anträge ansehen und bearbeiten", url: "https://www.wfs-foerderportal.de/" }
+    ]
+  },
   {
     title: "Feedback der Beiräte",
     icon: "feedback",
@@ -29,7 +41,8 @@ const SECTIONS = [
     icon: "registration",
     items: [
       { name: "Anmeldungen (Excel-Antworten)", desc: "Wer sich für welche Region(en) angemeldet hat", url: "https://buergerstiftungdresden-my.sharepoint.com/:x:/r/personal/tommy_ruelke_wir-fuer-sachsen_com/_layouts/15/Doc.aspx?sourcedoc=%7B2287A99E-1592-4508-94DA-AFD445D415ED%7D&file=Wir%20f%C3%BCr%20Sachsen%20_Regionalbeirat%202027%20-%20Anmeldung.xlsx&action=edit&mobileredirect=true" },
-      { name: "Whitelist (nur bei Rückfragen)", desc: "Zeigt, ob eine E-Mail-Adresse für eine Region freigeschaltet ist", url: "https://buergerstiftungdresden.sharepoint.com/sites/WfS2023/Lists/Beirat%20Whitelist%202027/AllItems.aspx" }
+      { name: "Whitelist (nur bei Rückfragen)", desc: "Zeigt, ob eine E-Mail-Adresse für eine Region freigeschaltet ist", url: "https://buergerstiftungdresden.sharepoint.com/sites/WfS2023/Lists/Beirat%20Whitelist%202027/AllItems.aspx" },
+      { name: "Mini-Anleitung Anmeldesystem (PDF)", desc: "So läuft die Anmeldung der Beiräte, mit Antworten auf „Ich bekomme keinen Code“", url: "https://buergerstiftungdresden.sharepoint.com/:b:/r/sites/WfS2023/Freigegebene%20Dokumente/Regionalbeirat,%20Landesbeirat/Regionalbeirat/2027/Anleitung_Anmeldesystem_2027.pdf?d=wa006283f46734bb6ab5d9173c6832d35&csf=1&web=1&e=tsEZ09" }
     ]
   },
   {
@@ -38,9 +51,18 @@ const SECTIONS = [
     items: [
       { name: "Videokonferenzen (Excel)", desc: "Termine, Links und Zuständigkeiten der 13 Sitzungen, 14.–22.01.2027", url: "https://buergerstiftungdresden.sharepoint.com/:x:/s/WfS2023/IQAuiHsD-cVFQq5hmjHghP-mAcVUkXypQTnWC9gYmEHYNf4?e=bSNNSk&web=1" }
     ]
+  },
+  {
+    title: "Plattform & Statistik",
+    icon: "platform",
+    items: [
+      { name: "Öffentliche Plattform", desc: "Startseite der Beiräte mit den 13 Regions-Buttons", url: "https://wfs-regionalbeirat.de/" },
+      { name: "Statistik-Dashboard", desc: "Öffentliche Statistik zum Förderjahr 2026", url: "https://projekte.wfs-regionalbeirat.de/statistik.html" },
+      { name: "Statistik-Downloads (nach Region)", desc: "Statistik-Dateien für die einzelnen Regionen", url: "https://buergerstiftungdresden.sharepoint.com/:f:/r/sites/WfS2023/Freigegebene%20Dokumente/Regionalbeirat,%20Landesbeirat/Regionalbeirat/2027/Statistiken%20Downloads?d=wd39b897b07e64d4682280d7676d757f3&csf=1&web=1&e=EQcBvw" }
+    ]
   }
 ];
-
+ 
 // ------------------------------------------------------------
 // Schrift (identisch zu gate.js, selbst gehostet)
 // ------------------------------------------------------------
@@ -61,15 +83,15 @@ function ensureFonts() {
   }).join("");
   document.head.appendChild(style);
 }
-
+ 
 // ------------------------------------------------------------
 // Favicon + Tab-Titel (wie gate.js)
 // ------------------------------------------------------------
 function ensureBranding() {
   document.title = "Wir für Sachsen – " + PAGE_TITLE;
-
+ 
   const FAVICON_BASE = ASSET_BASE + "favicon/";
-
+ 
   function setLink(rel, href, sizes) {
     let el = document.querySelector("link[rel='" + rel + "']" + (sizes ? "[sizes='" + sizes + "']" : ""));
     if (!el) {
@@ -80,13 +102,13 @@ function ensureBranding() {
     }
     el.href = href;
   }
-
+ 
   setLink("icon", FAVICON_BASE + "favicon.ico");
   setLink("icon", FAVICON_BASE + "favicon-32x32.png", "32x32");
   setLink("icon", FAVICON_BASE + "favicon-192x192.png", "192x192");
   setLink("apple-touch-icon", FAVICON_BASE + "favicon-180x180.png");
 }
-
+ 
 // ------------------------------------------------------------
 // Styles (Hover/Fokus brauchen echte CSS-Regeln statt Inline)
 // ------------------------------------------------------------
@@ -216,17 +238,17 @@ function ensureStyles() {
   `;
   document.head.appendChild(style);
 }
-
+ 
 // ------------------------------------------------------------
 // Aufbau
 // ------------------------------------------------------------
 function buildIcon(key) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[key] || ""}</svg>`;
 }
-
+ 
 function buildDashboardHTML() {
   const sectionsHTML = SECTIONS.map(function (section) {
-    const itemsHTML = section.items.map(function (item) {
+    const itemsHTML = section.items.filter(function (item) { return item.url; }).map(function (item) {
       return `
         <a class="dash-tile" href="${item.url}" target="_blank" rel="noopener">
           <div class="dash-tile-name">${item.name}</div>
@@ -234,7 +256,7 @@ function buildDashboardHTML() {
         </a>
       `;
     }).join("");
-
+ 
     return `
       <section class="dash-section">
         <div class="dash-section-head">
@@ -247,7 +269,7 @@ function buildDashboardHTML() {
       </section>
     `;
   }).join("");
-
+ 
   return `
   <div class="dash-wrap">
     <img class="dash-logo" src="${ASSET_BASE}wfs-logo-transparenter-hintergrund.png" alt="Wir für Sachsen">
@@ -261,21 +283,22 @@ function buildDashboardHTML() {
   </div>
   `;
 }
-
+ 
 function initDashboard() {
   ensureFonts();
   ensureBranding();
   ensureStyles();
-
+ 
   document.body.style.margin = "0";
   document.body.style.background = "#F5F2EC";
   document.body.style.minHeight = "100vh";
   document.body.style.fontFamily = "'Work Sans', -apple-system, 'Segoe UI', sans-serif";
-
+ 
   const root = document.createElement("div");
   root.id = "app-root";
   root.innerHTML = buildDashboardHTML();
   document.body.appendChild(root);
 }
-
+ 
 document.addEventListener("DOMContentLoaded", initDashboard);
+ 
