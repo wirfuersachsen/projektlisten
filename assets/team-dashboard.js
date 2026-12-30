@@ -48,7 +48,8 @@ const SECTIONS = [
     title: "Beiratssitzungen",
     icon: "video",
     items: [
-      { name: "Videokonferenzen (Excel)", desc: "Termine, Links und Zuständigkeiten der 13 Sitzungen, 14.–22.01.2027", url: "https://buergerstiftungdresden.sharepoint.com/:x:/s/WfS2023/IQAuiHsD-cVFQq5hmjHghP-mAcVUkXypQTnWC9gYmEHYNf4?e=bSNNSk&web=1" }
+      { name: "Videokonferenzen (Excel)", desc: "Termine, Links und Zuständigkeiten der 13 Sitzungen, 14.–22.01.2027", url: "https://buergerstiftungdresden.sharepoint.com/:x:/s/WfS2023/IQAuiHsD-cVFQq5hmjHghP-mAcVUkXypQTnWC9gYmEHYNf4?e=bSNNSk&web=1" },
+      { name: "Teilnehmerlisten ViKos 2027 (Excel)", desc: "Angemeldete Beiräte zum Abhaken der Anwesenheit, ein Blatt je Region", url: "https://buergerstiftungdresden.sharepoint.com/:x:/r/sites/WfS2023/Freigegebene%20Dokumente/Regionalbeirat,%20Landesbeirat/Regionalbeirat/2027/Teilnehmerlisten_ViKo_2027.xlsx?d=w663bc62fc3e94fff8b9a594024ffccfb&csf=1&web=1&e=nwXtKT" }
     ]
   },
   {
